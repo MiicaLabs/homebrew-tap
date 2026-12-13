@@ -19,7 +19,7 @@ cask "kernbook" do
     end
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "kernbook.app"
 
