@@ -1,6 +1,6 @@
 cask "kernbook" do
-  version "0.1.0-beta.1"
-  sha256 "7f6e7d09a74154293b2d5440879d63d6cd9fedb3d7c1be54c49d7909448a84af"
+  version "0.1.1"
+  sha256 "1bfcf07c8239f7722fe71ddf69d4b06fdae7b1d5ff7b09dabf5d72b22da10ac7"
 
   url "https://github.com/MiicaLabs/kernbook/releases/download/v#{version}/kernbook_#{version}_universal.dmg"
   name "kernbook"
@@ -24,14 +24,14 @@ cask "kernbook" do
   app "kernbook.app"
 
   zap trash: [
-    "~/Library/Application Support/dev.kernbook.app",
-    "~/Library/Caches/dev.kernbook.app",
-    "~/Library/Preferences/dev.kernbook.app.plist",
-    "~/Library/Saved Application State/dev.kernbook.app.savedState",
+    "~/Library/Application Support/miica.kernbook.app",
+    "~/Library/Caches/miica.kernbook.app",
+    "~/Library/Preferences/miica.kernbook.app.plist",
+    "~/Library/Saved Application State/miica.kernbook.app.savedState",
   ]
 
   caveats <<~EOS
-    kernbook #{version} is an unsigned beta build (ad-hoc signed).
+    kernbook #{version} is not notarized (ad-hoc signed).
     If macOS Gatekeeper blocks the first launch, run:
       xattr -dr com.apple.quarantine /Applications/kernbook.app
   EOS
