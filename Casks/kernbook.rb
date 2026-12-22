@@ -16,10 +16,10 @@ cask "kernbook" do
 
   app "kernbook.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-d", "com.apple.quarantine", appdir/"kernbook.app"],
-                   must_succeed: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-d", "com.apple.quarantine", "{{appdir}}/kernbook.app"],
+        must_succeed: false
   end
 
   caveats <<~EOS
