@@ -24,7 +24,7 @@ cask "kernbook" do
 
   caveats <<~EOS
     Builds that are not notarized can be refused by macOS after an install or an upgrade.
-    If macOS says the app is damaged, run:
+    The cask clears the quarantine flag after install or upgrade. If macOS still says the app is damaged, run:
       xattr -dr com.apple.quarantine /Applications/kernbook.app
   EOS
 end
