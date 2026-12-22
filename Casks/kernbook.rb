@@ -16,6 +16,12 @@ cask "kernbook" do
 
   app "kernbook.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-d", "com.apple.quarantine", appdir/"kernbook.app"],
+                   must_succeed: false
+  end
+
   caveats <<~EOS
     Builds that are not notarized can be refused by macOS after an install or an upgrade.
     If macOS says the app is damaged, run:
